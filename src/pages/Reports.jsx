@@ -169,10 +169,10 @@ export default function Reports() {
 
           <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card title="Movimentações por tipo">
-              <div className="h-[200px] w-full">
+              <div className="h-[200px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie data={porTipo} cx="50%" cy="50%" innerRadius={60} outerRadius={80} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
+                    <Pie data={porTipo} cx="50%" cy="50%" innerRadius={48} outerRadius={64} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
                       {porTipo.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
                     </Pie>
                     <Tooltip formatter={(value) => [value, 'movimentações']} />
