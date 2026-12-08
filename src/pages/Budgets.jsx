@@ -47,7 +47,10 @@ const STATUS_OPTIONS = [
 
 const fetchActiveItems = () => itemService.listar({ size: 1000, ativo: true });
 
-const createItem = () => ({ key: crypto.randomUUID(), itemId: '', descricao: '', quantidade: 1, precoUnitario: 0, isNewProduct: false });
+let proximaChaveItem = 0;
+const novaChaveItem = () => `item-${++proximaChaveItem}`;
+
+const createItem = () => ({ key: novaChaveItem(), itemId: '', descricao: '', quantidade: 1, precoUnitario: 0, isNewProduct: false });
 
 const EMPTY_FORM = {
   clienteId: '',
@@ -75,7 +78,7 @@ const toFormData = (budget) => ({
   clienteNovo: { nome: '', telefone: '' },
   observacao: budget.observacao ?? '',
   itens: budget.itens.map((item) => ({
-    key: crypto.randomUUID(),
+    key: novaChaveItem(),
     itemId: item.itemId ? String(item.itemId) : '',
     descricao: item.descricao ?? '',
     quantidade: item.quantidade,
