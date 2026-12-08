@@ -142,13 +142,9 @@ export default function Reports() {
           <KPICardGrid cards={kpiCards} />
 
           <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div>
-              <div className="mb-3 flex items-center gap-3">
-                <h2 className="text-sm font-semibold text-navy">Produtos com estoque crítico</h2>
-                <StatusBadge status="zerado" label={`${zerados} zerados`} />
-              </div>
+            <Card title="Produtos com estoque crítico" aside={<StatusBadge status="zerado" label={`${zerados} zerados`} />}>
               <DataTable columns={criticalColumns} data={criticos} rowKey="nome" emptyMessage="Nenhum produto crítico" />
-            </div>
+            </Card>
 
             <Card title="Produtos mais movimentados" aside={<span className="text-xs text-body">no período</span>}>
               {maisMovimentados.length === 0 ? (
@@ -173,10 +169,10 @@ export default function Reports() {
 
           <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card title="Movimentações por tipo">
-              <div className="h-[200px] w-full">
+              <div className="h-[200px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie data={porTipo} cx="50%" cy="50%" innerRadius={60} outerRadius={80} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
+                    <Pie data={porTipo} cx="50%" cy="50%" innerRadius={48} outerRadius={64} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
                       {porTipo.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
                     </Pie>
                     <Tooltip formatter={(value) => [value, 'movimentações']} />

@@ -40,7 +40,7 @@ function greeting() {
 
 function computeStats(itens) {
   const zerados = itens.filter((i) => i.quantidadeAtual === 0).length;
-  const baixos = itens.filter((i) => i.quantidadeAtual > 0 && i.quantidadeAtual < i.quantidadeMinima).length;
+  const baixos = itens.filter((i) => i.quantidadeAtual > 0 && i.quantidadeAtual <= i.quantidadeMinima).length;
   return { total: itens.length, ok: itens.length - zerados - baixos, alerta: zerados + baixos, zerados };
 }
 
